@@ -18,10 +18,10 @@ data 𝕎 {l1 l2 : Level} (A : UU l1) (B : A → UU l2) : UU (l1 ⊔ l2) where
 module _
   {l1 l2 : Level} {A : UU l1} {B : A → UU l2}
   where
-  
+
   symbol-𝕎 : 𝕎 A B → A
   symbol-𝕎 (tree-𝕎 x α) = x
-  
+
   component-𝕎 : (x : 𝕎 A B) → B (symbol-𝕎 x) → 𝕎 A B
   component-𝕎 (tree-𝕎 x α) = α
 
@@ -145,10 +145,10 @@ Planar-Bin-Tree-PBT-𝕎 (tree-𝕎 false α) = {!!}
 module _
   {l1 l2 : Level} {A : UU l1} {B : A → UU l2}
   where
-  
+
   Eq-𝕎 : 𝕎 A B → 𝕎 A B → UU (l1 ⊔ l2)
   Eq-𝕎 (tree-𝕎 x α) (tree-𝕎 y β) =
-    Σ (Id x y) (λ p → (z : B x) → Eq-𝕎 (α z) (β (tr B p z))) 
+    Σ (Id x y) (λ p → (z : B x) → Eq-𝕎 (α z) (β (tr B p z)))
 
   refl-Eq-𝕎 : (w : 𝕎 A B) → Eq-𝕎 w w
   refl-Eq-𝕎 (tree-𝕎 x α) = pair refl (λ z → refl-Eq-𝕎 (α z))
@@ -191,7 +191,7 @@ module _
 
   equiv-Eq-𝕎-eq : (v w : 𝕎 A B) → Id v w ≃ Eq-𝕎 v w
   equiv-Eq-𝕎-eq v w = pair (Eq-𝕎-eq v w) (is-equiv-Eq-𝕎-eq v w)
-  
+
   is-trunc-𝕎 : (k : 𝕋) → is-trunc (succ-𝕋 k) A → is-trunc (succ-𝕋 k) (𝕎 A B)
   is-trunc-𝕎 k is-trunc-A (tree-𝕎 x α) (tree-𝕎 y β) =
     is-trunc-is-equiv k
@@ -207,13 +207,13 @@ module _
             ( Eq-𝕎-eq (α z) (β (tr B p z)))
             ( is-equiv-Eq-𝕎-eq (α z) (β (tr B p z)))
             ( is-trunc-𝕎 k is-trunc-A (α z) (β (tr B p z))))))
-  
+
 --------------------------------------------------------------------------------
-  
+
 -- Section B.3 W-types as initial algebras
 
 -- The polynomial endofunctor associated to a container
-                                              
+
 type-polynomial-endofunctor :
   {l1 l2 l3 : Level} (A : UU l1) (B : A → UU l2) (X : UU l3) →
   UU (l1 ⊔ l2 ⊔ l3)
@@ -281,7 +281,7 @@ module _
        ( refl-Eq-type-polynomial-endofunctor x)) refl
   coh-refl-eq-Eq-type-polynomial-endofunctor x =
     isretr-eq-Eq-type-polynomial-endofunctor x x refl
-  
+
 --------------------------------------------------------------------------------
 
 -- The action on morphisms of the polynomial endofunctor
@@ -310,8 +310,8 @@ coh-refl-htpy-polynomial-endofunctor :
   htpy-polynomial-endofunctor A B (refl-htpy {f = f}) ~ refl-htpy
 coh-refl-htpy-polynomial-endofunctor A B {X = X} {Y} f (pair x α) =
   coh-refl-eq-Eq-type-polynomial-endofunctor
-    ( map-polynomial-endofunctor A B f (pair x α)) 
-                                           
+    ( map-polynomial-endofunctor A B f (pair x α))
+
 -- algebras for the polynomial endofunctors
 
 algebra-polynomial-endofunctor-UU :
@@ -319,12 +319,12 @@ algebra-polynomial-endofunctor-UU :
   UU (lsuc l ⊔ l1 ⊔ l2)
 algebra-polynomial-endofunctor-UU l A B =
   Σ (UU l) (λ X → type-polynomial-endofunctor A B X → X)
-                                                  
+
 type-algebra-polynomial-endofunctor :
   {l l1 l2 : Level} {A : UU l1} {B : A → UU l2} →
   algebra-polynomial-endofunctor-UU l A B → UU l
 type-algebra-polynomial-endofunctor X = pr1 X
-                                            
+
 structure-algebra-polynomial-endofunctor :
   {l l1 l2 : Level} {A : UU l1} {B : A → UU l2}
   (X : algebra-polynomial-endofunctor-UU l A B) →
@@ -390,7 +390,7 @@ inv-equiv-structure-𝕎-Alg =
   pair map-inv-structure-𝕎-Alg is-equiv-map-inv-structure-𝕎-Alg
 
 -- Morphisms of algebras for polynomial endofunctors
-  
+
 hom-algebra-polynomial-endofunctor :
   {l1 l2 l3 l4 : Level} {A : UU l1} {B : A → UU l2}
   (X : algebra-polynomial-endofunctor-UU l3 A B) →
@@ -427,7 +427,7 @@ structure-hom-algebra-polynomial-endofunctor X Y f = pr2 f
 --------------------------------------------------------------------------------
 
 -- We characterize the identity type of the type of morphisms of algebras
-                                                                 
+
 htpy-hom-algebra-polynomial-endofunctor :
   {l1 l2 l3 l4 : Level} {A : UU l1} {B : A → UU l2}
   (X : algebra-polynomial-endofunctor-UU l3 A B)
@@ -463,7 +463,7 @@ refl-htpy-hom-algebra-polynomial-endofunctor {A = A} {B} X Y f =
            ( coh-refl-htpy-polynomial-endofunctor A B
              ( map-hom-algebra-polynomial-endofunctor X Y f) z)) ∙
       ( right-unit))
-  
+
 htpy-hom-algebra-polynomial-endofunctor-eq :
   {l1 l2 l3 l4 : Level} {A : UU l1} {B : A → UU l2}
   (X : algebra-polynomial-endofunctor-UU l3 A B)
@@ -523,7 +523,7 @@ is-equiv-htpy-hom-algebra-polynomial-endofunctor-eq X Y f =
     ( refl-htpy-hom-algebra-polynomial-endofunctor X Y f)
     ( is-contr-total-htpy-hom-algebra-polynomial-endofunctor X Y f)
     ( htpy-hom-algebra-polynomial-endofunctor-eq X Y f)
-        
+
 eq-htpy-hom-algebra-polynomial-endofunctor :
   {l1 l2 l3 l4 : Level} {A : UU l1} {B : A → UU l2}
   (X : algebra-polynomial-endofunctor-UU l3 A B)
@@ -533,11 +533,11 @@ eq-htpy-hom-algebra-polynomial-endofunctor :
   htpy-hom-algebra-polynomial-endofunctor X Y f g → Id f g
 eq-htpy-hom-algebra-polynomial-endofunctor X Y f g =
   map-inv-is-equiv (is-equiv-htpy-hom-algebra-polynomial-endofunctor-eq X Y f g)
-                                                                          
+
 --------------------------------------------------------------------------------
 
 -- We show that 𝕎 A B is an initial algebra
-  
+
 map-hom-𝕎-Alg :
   {l1 l2 l3 : Level} {A : UU l1} {B : A → UU l2}
   (X : algebra-polynomial-endofunctor-UU l3 A B) →
@@ -571,7 +571,7 @@ htpy-htpy-hom-𝕎-Alg {A = A} {B} X f (tree-𝕎 x α) =
   ( inv
     ( structure-hom-algebra-polynomial-endofunctor (𝕎-Alg A B) X f
       ( pair x α)))
-                 
+
 compute-structure-htpy-hom-𝕎-Alg :
   {l1 l2 l3 : Level} {A : UU l1} {B : A → UU l2}
   (X : algebra-polynomial-endofunctor-UU l3 A B) (x : A) (α : B x → 𝕎 A B)
@@ -581,7 +581,7 @@ compute-structure-htpy-hom-𝕎-Alg :
           ( htpy-polynomial-endofunctor A B H (pair x α)))
      ( ap ( λ t → structure-algebra-polynomial-endofunctor X (pair x t))
           ( eq-htpy (H ·r α)))
-compute-structure-htpy-hom-𝕎-Alg {A = A} {B} X x α = 
+compute-structure-htpy-hom-𝕎-Alg {A = A} {B} X x α =
   ind-htpy
     ( map-hom-𝕎-Alg X)
     ( λ f H →
@@ -686,7 +686,7 @@ abstract
                     ( equiv-inv-choice-∞
                       ( λ b w →
                         Id ( map-𝕎 D f e w)
-                           ( γ (tr D p (map-equiv (e a) b)))))) ∘e 
+                           ( γ (tr D p (map-equiv (e a) b)))))) ∘e
                   ( equiv-tot
                     ( λ α →
                       equiv-Π
@@ -790,8 +790,8 @@ module _
 
   _∈-𝕎_ : 𝕎 A B → 𝕎 A B → UU (l1 ⊔ l2)
   x ∈-𝕎 y = fib (component-𝕎 y) x
-  
-  extensional-Eq-eq-𝕎 : 
+
+  extensional-Eq-eq-𝕎 :
     {x y : 𝕎 A B} → Id x y → (z : 𝕎 A B) → (z ∈-𝕎 x) ≃ (z ∈-𝕎 y)
   extensional-Eq-eq-𝕎 refl z = equiv-id
 
@@ -829,7 +829,7 @@ module _
     (x y : 𝕎 A B) (e : y ∈-𝕎 x) →
     Id (ind-□-∈-𝕎 P h x y e) (h y (ind-□-∈-𝕎 P h y))
   comp-□-∈-𝕎 P h (tree-𝕎 x α) .(α b) (pair b refl) = refl
-  
+
   ind-∈-𝕎 :
     (P : 𝕎 A B → UU l3) (h : (y : 𝕎 A B) → □-∈-𝕎 P y → P y) →
     (x : 𝕎 A B) → P x
@@ -910,7 +910,7 @@ module _
                             equiv-concat
                               ( ap f (isretr-map-inv-equiv e y))
                               ( g (map-equiv e y))))))) ∘e
-              ( ( equiv-left-swap-Σ) ∘e 
+              ( ( equiv-left-swap-Σ) ∘e
                 ( equiv-tot
                   ( λ g →
                     inv-equiv (equiv-fam-equiv-equiv-slice f g)))))) ∘e
@@ -1039,7 +1039,7 @@ is-small-eq-𝕄 l {l1} {tree-𝕎 A α} {tree-𝕎 B β} (pair (pair X e) H) (p
           ( Id (α x) (β x))
           ( inv-equiv (equiv-Eq-𝕎-eq (α x) (β x)))
           ( is-small-eq-𝕄 l (H x) (K x)))
-  
+
 is-small-∈-𝕄 :
   (l : Level) {l1 : Level} {X Y : 𝕄 l1} →
   is-small-𝕄 l X → is-small-𝕄 l Y → is-small l (X ∈-𝕄 Y)
@@ -1089,7 +1089,7 @@ resize-𝕄' (pair X H) = pair (resize-𝕄 X H) (is-small-resize-𝕄 X H)
 
 abstract
   resize-resize-𝕄 :
-    {l1 l2 : Level} {x : 𝕄 l1} (H : is-small-𝕄 l2 x) → 
+    {l1 l2 : Level} {x : 𝕄 l1} (H : is-small-𝕄 l2 x) →
     Id (resize-𝕄 (resize-𝕄 x H) (is-small-resize-𝕄 x H)) x
   resize-resize-𝕄 {x = tree-𝕎 A α} (pair (pair A' e) H) =
     eq-Eq-𝕎
@@ -1262,13 +1262,13 @@ paradox-Russell {l} H =
     ( pair (map-equiv β) (map-inv-equiv β))
 
   where
-  
+
   K : is-small-universe l l
   K = pair H (λ X → pair X equiv-id)
 
   R : 𝕄 (lsuc l)
   R = Russell l
-  
+
   is-small-R : is-small-𝕄 l R
   is-small-R = is-small-Russell K
 
@@ -1334,13 +1334,13 @@ module _
   where
 
   -- We define the strict ordering on 𝕎 A B
-  
+
   data _le-𝕎_ (x : 𝕎 A B) : 𝕎 A B → UU (l1 ⊔ l2) where
     le-∈-𝕎 : {y : 𝕎 A B} → x ∈-𝕎 y → x le-𝕎 y
     propagate-le-𝕎 : {y z : 𝕎 A B} → y ∈-𝕎 z → x le-𝕎 y → x le-𝕎 z
 
   -- The strict ordering is transitive, irreflexive, and asymmetric
-  
+
   transitive-le-𝕎 : {x y z : 𝕎 A B} → y le-𝕎 z → x le-𝕎 y → x le-𝕎 z
   transitive-le-𝕎 {x = x} {y} {z} (le-∈-𝕎 H) K =
     propagate-le-𝕎 H K
@@ -1362,7 +1362,7 @@ module _
 module _
   {l1 l2 l3 : Level} {A : UU l1} {B : A → UU l2}
   where
-  
+
   -- We define an operation □-𝕎 that acts on families over 𝕎 A B.
 
   □-𝕎 : (𝕎 A B → UU l3) → 𝕎 A B → UU (l1 ⊔ l2 ⊔ l3)
@@ -1407,10 +1407,10 @@ module _
    obtain sections of P. -}
 
 strong-ind-𝕎 :
-  {l1 l2 l3 : Level} {A : UU l1} {B : A → UU l2} (P : 𝕎 A B → UU l3) → 
+  {l1 l2 l3 : Level} {A : UU l1} {B : A → UU l2} (P : 𝕎 A B → UU l3) →
   ((x : 𝕎 A B) → □-𝕎 P x → P x) → (x : 𝕎 A B) → P x
 strong-ind-𝕎 P h = reflect-□-𝕎 h (□-strong-ind-𝕎 h)
-                                               
+
 strong-comp-𝕎 :
   {l1 l2 l3 : Level} {A : UU l1} {B : A → UU l2} (P : 𝕎 A B → UU l3) →
   (h : (x : 𝕎 A B) → □-𝕎 P x → P x) (x : 𝕎 A B) →

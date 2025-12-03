@@ -11,7 +11,7 @@ open book.00-preamble public
 
 -- Definition 2.3.1
 id : {i : Level} {A : UU i} → A → A
-id a = a 
+id a = a
 
 -- Definition 2.3.2
 _∘_ :
@@ -30,4 +30,4 @@ const A B b x = b
 -- Exercise 2.4
 Π-swap : {i j k : Level} {A : UU i} {B : UU j} {C : A → (B → UU k)} →
   ((x : A) (y : B) → C x y) → ((y : B) (x : A) → C x y)
-Π-swap f y x = f x y 
+Π-swap f y x = f x y
