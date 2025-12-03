@@ -19,6 +19,8 @@ _∘_ :
   (B → C) → ((A → B) → (A → C))
 (g ∘ f) a = g (f a)
 
+{-# INLINE _∘_ #-}  -- Agda 2.6.3 and up: inline for the sake of termination checking
+
 --------------------------------------------------------------------------------
 
 -- Exercises
