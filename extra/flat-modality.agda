@@ -1,4 +1,4 @@
-{-# OPTIONS --without-K --exact-split #-}
+{-# OPTIONS --without-K --exact-split --cohesion --flat-split #-}
 
 module extra.flat-modality where
 

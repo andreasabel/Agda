@@ -10,7 +10,7 @@ open import extra.dependent-preorders public
 open import extra.dn-sheaves public
 open import extra.Euclidean-algorithm public
 open import extra.final-coalgebras public
-open import extra.flat-modality public
+-- open import extra.flat-modality public -- Does not work with Agda 2.6.3 and up
 open import extra.globular public
 open import extra.interchange public
 open import extra.isolated-points public
